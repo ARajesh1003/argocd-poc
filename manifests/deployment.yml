@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-poc-app
+  namespace: argocd-poc
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: argocd-poc-app
+  template:
+    metadata:
+      labels:
+        app: argocd-poc-app
+    spec:
+      containers:
+        - name: argocd-poc-app
+          image: rajeshnandhu/argocd-poc-app:v1
+          ports:
+            - containerPort: 5000
